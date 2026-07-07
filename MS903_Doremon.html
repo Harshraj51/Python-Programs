@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project MS-903</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f1e9e9;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .logo {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .description {
+        text-align: center;
+        font-size: 20px;
+        margin-top: 20px;
+    }
+    .Ask_Quetion {
+        text-align: center;
+        margin-top: 20px;
+    }
+</style>
+
+<script>
+
+    // Replace 'YOUR_OPENAI_API_KEY' with your actual OpenAI API key
+    const OPENAI_API_KEY = 'YOUR_OPENAI_API_KEY';
+
+  
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+  
+    async function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+  
+      // Display user's message
+      appendMessage('You', message);
+      userInput.value = '';
+  
+      // Display typing indicator
+      appendMessage('Doremon', 'Typing...');
+  
+      try {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            model: 'gpt-3.5-turbo',
+            messages: [{ role: 'user', content: message }]
+          })
+        });
+  
+        const data = await response.json();
+        const aiMessage = data.choices[0].message.content.trim();
+  
+        // Remove typing indicator and display AI's response
+        removeLastMessage();
+        appendMessage('Doremon', aiMessage);
+      } catch (error) {
+        console.error('Error:', error);
+        removeLastMessage();
+        appendMessage('Doremon', 'Sorry, I encountered an error.');
+      }
+    }
+  
+    function appendMessage(sender, message) {
+      const messageElement = document.createElement('div');
+      messageElement.innerHTML = `<strong>${sender}:</strong> ${message}`;
+      chatBox.appendChild(messageElement);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  
+    function removeLastMessage() {
+      const lastMessage = chatBox.lastChild;
+      if (lastMessage) {
+        chatBox.removeChild(lastMessage);
+      }
+
+    }
+
+</script>
+
+  
+<body>
+    <div style="background-color: blue; height: 50px; display: flex; align-items: center; justify-content: center;">
+        <h1 style="color: #f1e9e9;">Project MS-903</h1>
+    </div>
+
+
+    <h1 style="background-color: blue; color: #f1e9e9; display: flex; align-items: center; justify-content: center;"> Project-MS903(Doremon)</h1>
+    <div class="logo" style="display: flex; align-items: center; justify-content: center; margin-top: 20px;">    
+        <img src="Doremon.webp" alt="" srcset="" style="width: 200px; height: 200px; border-radius: 50%; border: 5px solid blue;">
+    </div>
+    <div class="description" style="text-align: center; font-size: 20px; margin-top: 20px;">
+        <p>Project MS-903 is a project that aims to create a virtual assistant named Doremon. Doremon is designed to assist users in various tasks and provide information in a user-friendly manner.</p>
+        <p>The project is built using HTML, CSS, and JavaScript, and it incorporates various features to enhance user experience.</p>
+        <p>With Doremon, users can interact with the virtual assistant through a simple and intuitive interface. The project aims to make technology more accessible and enjoyable for everyone.</p>
+    </div>
+    <div class="Ask_Quetion">
+     <img src="Doremon.webp" alt="Doremon" style="height: 200px;   margin-top: 20px;">
+    </div>
+
+    <div class="Ask_Quetion" style="text-align: center; font-size: 20px; margin-top: 20px;">
+        <p>Ask Doremon anything!</p>
+        <p>Type your question below and click "Send" to get a response.</p>
+    </div>
+
+    <div id="chat-container" style="max-width: 600px; margin: 40px auto; border: 1px solid #ccc; padding: 20px; border-radius: 10px;">
+  <div id="chat-box" style="height: 300px; overflow-y: auto; border-bottom: 1px solid #ccc; padding-bottom: 10px;"></div>
+  <input type="text" id="user-input" placeholder="Ask Doremon..." style="width: 80%; padding: 10px; margin-top: 10px;" />
+  <button onclick="sendMessage()" style="padding: 10px;">Send</button>
+</div>
+
+    <div class="Ask_Quetion" style="text-align: center; font-size: 20px; margin-top: 20px;">
+        <p>Note: This project is a demonstration and is not affiliated with any official Doremon products.</p>
+        <p>For any inquiries or feedback, please contact us at <a href="mailto:">   </a>
+        <p>Follow us on social media for updates and news about Project MS-903.</p>
+        <p>Twitter: <a href="https://twitter.com/your_twitter_handle" target="_blank">@your_twitter_handle</a></p>
+        <p>Facebook: <a href="https://www.facebook.com/your_facebook_page" target="_blank">Your Facebook Page</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/your_instagram_handle" target="_blank">@your_instagram_handle</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/your_linkedin_profile" target="_blank">Your LinkedIn Profile</a></p>
+        
+
+</div>
+    <div class="Ask_Quetion" style="text-align: center; font-size: 20px; margin-top: 20px;">
+        <p>For more information about the project, please visit our website: <a href="https://www.example.com" target="_blank">Project MS-903</a></p>
+        <p>We appreciate your support and interest in Project MS-903!</p>
+    </div>
+    
+
+
+    <footer style="text-align: center; margin-top: 40px;">
+        <p>&copy; 2023 Project MS-903. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
